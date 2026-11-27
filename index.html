@@ -306,45 +306,56 @@
           <!-- COMPLETAR: correo electrónico -->
           <button class="btn btn-secondary" id="email-captcha-trigger" type="button">
   Correo electrónico
+<button class="btn btn-secondary" id="email-captcha-trigger" type="button">
+  Correo electrónico
 </button>
 
-<div class="captcha-card" id="email-captcha" hidden>
-  <div class="captcha-header">
-    <span class="captcha-icon">✉</span>
-    <div>
-      <h3>Verificación de seguridad</h3>
-      <p>Resuelve la operación para continuar.</p>
+<!-- Modal CAPTCHA -->
+<div class="captcha-overlay" id="email-captcha" hidden>
+  <div class="captcha-card" role="dialog" aria-modal="true" aria-labelledby="captcha-title">
+
+    <button type="button" class="captcha-close" id="captcha-close" aria-label="Cerrar">
+      &times;
+    </button>
+
+    <div class="captcha-header">
+      <span class="captcha-icon">✉</span>
+      <div>
+        <h3 id="captcha-title">Verificación de seguridad</h3>
+        <p>Resuelve la operación para continuar.</p>
+      </div>
     </div>
+
+    <form id="captcha-form">
+      <div class="captcha-equation">
+        <span id="captcha-number-a">0</span>
+        <span class="captcha-operator">+</span>
+        <span id="captcha-number-b">0</span>
+        <span class="captcha-operator">=</span>
+
+        <input
+          type="number"
+          id="captcha-answer"
+          placeholder="?"
+          aria-label="Resultado de la suma"
+          required
+        >
+      </div>
+
+      <p id="captcha-message" class="captcha-message" aria-live="polite"></p>
+
+      <div class="captcha-actions">
+        <button type="submit" class="btn btn-primary">
+          Verificar y continuar
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="captcha-cancel">
+          Cancelar
+        </button>
+      </div>
+    </form>
+
   </div>
-
-  <form id="captcha-form">
-    <div class="captcha-equation">
-      <span id="captcha-number-a">0</span>
-      <span class="captcha-operator">+</span>
-      <span id="captcha-number-b">0</span>
-      <span class="captcha-operator">=</span>
-
-      <input
-        type="number"
-        id="captcha-answer"
-        placeholder="?"
-        aria-label="Resultado de la suma"
-        required
-      >
-    </div>
-
-    <p id="captcha-message" class="captcha-message" aria-live="polite"></p>
-
-    <div class="captcha-actions">
-      <button type="submit" class="btn btn-primary">
-        Verificar y continuar
-      </button>
-
-      <button type="button" class="btn btn-ghost" id="captcha-cancel">
-        Cancelar
-      </button>
-    </div>
-  </form>
 </div>
         </div>
       </div>
