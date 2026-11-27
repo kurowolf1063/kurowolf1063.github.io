@@ -197,19 +197,23 @@ if (pendingLinks.length) {
 }
 
 
-/* CAPTCHA matemático para el botón de contacto */
+
+/* CAPTCHA matemático - Modal de contacto */
 (() => {
   const trigger = document.getElementById("email-captcha-trigger");
-  const captcha = document.getElementById("email-captcha");
+  const modal = document.getElementById("email-captcha");
   const form = document.getElementById("captcha-form");
+
   const cancel = document.getElementById("captcha-cancel");
+  const close = document.getElementById("captcha-close");
 
   const numberA = document.getElementById("captcha-number-a");
   const numberB = document.getElementById("captcha-number-b");
+
   const answer = document.getElementById("captcha-answer");
   const message = document.getElementById("captcha-message");
 
-  if (!trigger || !captcha || !form) return;
+  if (!trigger || !modal || !form) return;
 
   let correctAnswer = 0;
 
@@ -223,19 +227,44 @@ if (pendingLinks.length) {
     numberB.textContent = b;
 
     answer.value = "";
+
     message.textContent = "";
     message.className = "captcha-message";
   }
 
-  trigger.addEventListener("click", () => {
-    captcha.hidden = false;
+  function openModal() {
+    modal.hidden = false;
     generateCaptcha();
+
+    document.body.style.overflow = "hidden";
+
     answer.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+
+    trigger.focus();
+  }
+
+  trigger.addEventListener("click", openModal);
+
+  cancel.addEventListener("click", closeModal);
+  close.addEventListener("click", closeModal);
+
+  // Cerrar al pulsar sobre el fondo
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
   });
 
-  cancel.addEventListener("click", () => {
-    captcha.hidden = true;
-    message.textContent = "";
+  // Cerrar con Escape
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
   });
 
   form.addEventListener("submit", (event) => {
@@ -250,9 +279,10 @@ if (pendingLinks.length) {
       const email = "johnriquelmemorales@gmail.com";
 
       setTimeout(() => {
+        closeModal();
         window.location.href = `mailto:${email}`;
-        captcha.hidden = true;
       }, 500);
+
     } else {
       message.textContent = "Resultado incorrecto. Inténtalo nuevamente.";
       message.className = "captcha-message error";
@@ -262,4 +292,3 @@ if (pendingLinks.length) {
     }
   });
 })();
-
