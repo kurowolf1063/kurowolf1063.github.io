@@ -195,3 +195,71 @@ const pendingLinks = document.querySelectorAll("[data-placeholder]");
 if (pendingLinks.length) {
   console.warn("Portafolio: hay " + pendingLinks.length + " enlace(s) con marcador [TU-...] por completar. Revisa el README.");
 }
+
+
+/* CAPTCHA matemático para el botón de contacto */
+(() => {
+  const trigger = document.getElementById("email-captcha-trigger");
+  const captcha = document.getElementById("email-captcha");
+  const form = document.getElementById("captcha-form");
+  const cancel = document.getElementById("captcha-cancel");
+
+  const numberA = document.getElementById("captcha-number-a");
+  const numberB = document.getElementById("captcha-number-b");
+  const answer = document.getElementById("captcha-answer");
+  const message = document.getElementById("captcha-message");
+
+  if (!trigger || !captcha || !form) return;
+
+  let correctAnswer = 0;
+
+  function generateCaptcha() {
+    const a = Math.floor(Math.random() * 10) + 1;
+    const b = Math.floor(Math.random() * 10) + 1;
+
+    correctAnswer = a + b;
+
+    numberA.textContent = a;
+    numberB.textContent = b;
+
+    answer.value = "";
+    message.textContent = "";
+    message.className = "captcha-message";
+  }
+
+  trigger.addEventListener("click", () => {
+    captcha.hidden = false;
+    generateCaptcha();
+    answer.focus();
+  });
+
+  cancel.addEventListener("click", () => {
+    captcha.hidden = true;
+    message.textContent = "";
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const userAnswer = Number(answer.value);
+
+    if (userAnswer === correctAnswer) {
+      message.textContent = "¡Correcto! Abriendo tu correo...";
+      message.className = "captcha-message success";
+
+      const email = "johnriquelmemorales@gmail.com";
+
+      setTimeout(() => {
+        window.location.href = `mailto:${email}`;
+        captcha.hidden = true;
+      }, 500);
+    } else {
+      message.textContent = "Resultado incorrecto. Inténtalo nuevamente.";
+      message.className = "captcha-message error";
+
+      generateCaptcha();
+      answer.focus();
+    }
+  });
+})();
+
